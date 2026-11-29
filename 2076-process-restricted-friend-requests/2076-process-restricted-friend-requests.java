@@ -1,17 +1,11 @@
-
 class Solution {
-
     int[] parent;
-
-    // Find the root of a person
     public int find(int x) {
         if (parent[x] != x) {
             parent[x] = find(parent[x]);
         }
         return parent[x];
     }
-
-    // Merge two friend groups
     public void union(int x, int y) {
         int px = find(x);
         int py = find(y);
@@ -25,8 +19,6 @@ class Solution {
         int n, int[][] restrictions, int[][] requests) {
 
         parent = new int[n];
-
-        // Initially, everyone is in their own group
         for (int i = 0; i < n; i++) {
             parent[i] = i;
         }
